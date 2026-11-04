@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
-import { PROJECTS, type Project } from '../data/projects';
-import { SITE, T, localePath, href, type Lang } from '../data/site';
+import { PROJECTS, type Project, type Block } from '../data/projects';
+import { SITE, T, localePath, href, asset, type Lang } from '../data/site';
 import { getImage } from 'astro:assets';
 import { img } from '../lib/images';
 
@@ -27,6 +27,20 @@ const imageObjects = await Promise.all(
     return { '@type': 'ImageObject', contentUrl: new URL(r.src, SITE.url).href, caption: pic.alt[lang], creator: { '@id': `${SITE.url}/#person` } };
   }),
 );
+// Films (only Echoes for now): poster image, plus a VideoObject for search engines
+const film = p.blocks.find((b): b is Extract<Block, { type: 'film' }> => b.type === 'film');
+const filmPoster = film ? await getImage({ src: img(film.poster.src), width: 1920, format: 'jpg', quality: 82 }) : undefined;
+const videoObject = film && filmPoster ? {
+  '@type': 'VideoObject',
+  name: p.title,
+  description: p.seo[lang],
+  thumbnailUrl: new URL(filmPoster.src, SITE.url).href,
+  contentUrl: new URL(asset(`/${film.src}`), SITE.url).href,
+  uploadDate: '2026-11-04',
+  duration: film.duration,
+  creator: { '@id': `${SITE.url}/#person` },
+} : undefined;
+
 const creativeWork = {
   '@type': 'CreativeWork',
   '@id': `${url}#work`,
@@ -41,6 +55,7 @@ const creativeWork = {
   contributor: p.credits.filter((c) => c.value !== 'Tiziana Lisci').map((c) => ({ '@type': 'Person', name: c.value, description: c.label[lang] })),
   ...(p.slug === 'corpi-senza-volto' ? { locationCreated: { '@type': 'Place', name: 'Teatro Golden, Roma' } } : {}),
   image: imageObjects,
+  ...(videoObject ? { video: videoObject } : {}),
 };
 ---
 
@@ -118,6 +133,14 @@ const creativeWork = {
                   </div>
                 )}
               </section>
+            );
+          case 'film':
+            return (
+              <figure class="b-film wrap" data-reveal>
+                <video controls playsinline preload="metadata" poster={filmPoster?.src} aria-label={`${p.title}, ${p.subtitle[lang]}`}>
+                  <source src={asset(`/${b.src}`)} type="video/mp4" />
+                </video>
+              </figure>
             );
           case 'full':
             return <figure class="b-full" data-reveal><Img pic={b.pic} lang={lang} sizes="100vw" /></figure>;
@@ -217,6 +240,9 @@ const creativeWork = {
   .b-chapter-head h2 { font-size: clamp(52px, 10vw, 190px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.85; margin-top: 0.15em; text-transform: uppercase; }
   .b-chapter-poem p { font-size: clamp(17px, 1.2vw + 8px, 23px); line-height: 1.45; }
   @media (max-width: 760px) { .b-chapter { grid-template-columns: 1fr; } .b-chapter-poem { grid-column: 1; } }
+
+  .b-film video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; max-height: 92svh; background: #000; }
+  @media (max-width: 760px) { .b-film { padding-inline: 0; } }
 
   .b-full :global(img) { width: 100%; max-height: 120vh; object-fit: cover; }
 

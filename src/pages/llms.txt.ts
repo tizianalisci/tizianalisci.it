@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const u = (p: string) => new URL(p, SITE.url).href;
   const body = `# Tiziana Lisci
 
-> Tiziana Lisci is a Creative Director & Producer born in Sardinia and based in Rome, Italy. She studied Fashion Editor, Styling & Communication at Accademia Costume & Moda (ACM), Rome. Her work combines creative direction and production, and focuses on people, the body and personal stories, through photography and photobooks.
+> Tiziana Lisci is a Creative Director & Producer born in Sardinia and based in Rome, Italy. She studied Fashion Editor, Styling & Communication at Accademia Costume & Moda (ACM), Rome. Her work combines creative direction and production, and focuses on people, the body and personal stories, through photography, photobooks and fashion film.
 
 - Name: Tiziana Lisci
 - Role: Creative Director & Producer (direzione creativa, art direction, produzione)

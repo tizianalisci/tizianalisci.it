@@ -13,7 +13,9 @@ export type Block =
   | { type: 'pair'; pics: [Pic, Pic] }
   | { type: 'row'; pics: Pic[] }
   | { type: 'columns'; kicker?: L; items: { title: L; text: L }[] }
-  | { type: 'process'; kicker: L; items: { title: L; text: L; pic: Pic }[] };
+  | { type: 'process'; kicker: L; items: { title: L; text: L; pic: Pic }[] }
+  /** A self-hosted film: `src` is a file in public/ (e.g. "video/echoes.mp4"), `poster` an image key in src/assets, `duration` in ISO 8601 (PT1M13S). */
+  | { type: 'film'; src: string; poster: Pic; duration: string };
 
 
 export type Project = {
@@ -187,11 +189,60 @@ const corpi: Project = {
   ],
 };
 
+/* ───────────────────────── ECHOES ───────────────────────── */
+
+const echoes: Project = {
+  slug: 'echoes',
+  n: '02',
+  title: 'Echoes',
+  subtitle: l('Experimental fashion film', 'Experimental fashion film'),
+  kind: l('Fashion film', 'Fashion film'),
+  year: '2026',
+  theme: 'dark',
+  hero: P('echoes/echoes-12', 'Bianco e nero: un ragazzo dai capelli ricci sorride guardando le chiome degli alberi', 'Black and white: a curly-haired young man smiling up at the treetops', '36% 50%'),
+  card: P('echoes/echoes-02', 'Bianco e nero: una ragazza dai capelli lunghi guarda di lato, davanti a una grata di legno', 'Black and white: a long-haired woman glancing aside in front of a wooden lattice', '62% 50%'),
+  strip: [
+    P('echoes/echoes-01', 'Tre modelle in abiti scultorei', 'Three models in sculptural garments'),
+    P('echoes/echoes-04', 'Primo piano, occhi socchiusi', 'Close-up, eyes half closed'),
+    P('echoes/echoes-12', 'Sguardo verso gli alberi', 'Looking up at the trees'),
+  ],
+  summary: l(
+    'Fashion film sperimentale in bianco e nero.',
+    'An experimental black and white fashion film.',
+  ),
+  seo: l(
+    'Echoes, fashion film sperimentale in bianco e nero di Tiziana Lisci (art director e producer). Designer Giulia Melesi, musiche di Nicolò Forti, 2026.',
+    'Echoes, an experimental black and white fashion film by Tiziana Lisci (art director & producer). Designer Giulia Melesi, music by Nicolò Forti, 2026.',
+  ),
+  meta: [
+    { label: l('Formato', 'Format'), value: l('Fashion film', 'Fashion film') },
+    { label: l('Durata', 'Running time'), value: l('1′13″', '1′13″') },
+    { label: l('Anno', 'Year'), value: l('2026', '2026') },
+  ],
+  credits: [
+    { label: l('Art director e producer', 'Art director & producer'), value: 'Tiziana Lisci' },
+    { label: l('Designer', 'Designer'), value: 'Giulia Melesi' },
+    { label: l('Modelli', 'Models'), value: 'Federico Videtta, Giordana De Carlo, Ambra Monticelli, Vittoria Volpes' },
+    { label: l('Musiche', 'Music'), value: 'Nicolò Forti' },
+    { label: l('Direttore della fotografia', 'Director of photography'), value: 'Federico Amicosante' },
+    { label: l('Styling e casting', 'Styling & casting'), value: 'Letizia Carbonara' },
+  ],
+  blocks: [
+    { type: 'film', src: 'video/echoes.mp4', duration: 'PT1M13S', poster: P('echoes/poster', 'Il titolo “echoes” sopra un abito di lana nera adagiato sul pavimento', 'The title “echoes” over a black wool dress lying on the floor') },
+    { type: 'pair', pics: [P('echoes/echoes-03', 'Un ragazzo dai capelli ricci disteso sul parquet, lo sguardo in alto', 'A curly-haired young man lying on the parquet, looking up'), P('echoes/echoes-04', 'Primo piano di una ragazza con gli occhi socchiusi', 'Close-up of a young woman with her eyes half closed')] },
+    { type: 'full', pic: P('echoes/echoes-05', 'Tre modelle in fila in una stanza con le grate di legno e le stampe di uccelli alle pareti', 'Three models in a row in a room with wooden lattice screens and bird prints on the walls') },
+    { type: 'pair', pics: [P('echoes/echoes-06', 'Profilo di un ragazzo tra i gigli e una libreria', 'A young man in profile between lilies and a bookcase'), P('echoes/echoes-07', 'Una mano stringe lo stelo di un giglio sul petto', 'A hand holding a lily stem against the chest')] },
+    { type: 'pair', pics: [P('echoes/echoes-08', 'Dettaglio di un grande fiocco di taffetà', 'Detail of a large taffeta bow'), P('echoes/echoes-09', 'Una ragazza bionda guarda in basso, luce morbida', 'A fair-haired young woman looking down, soft light')] },
+    { type: 'full', pic: P('echoes/echoes-10', 'Di spalle in un giardino, giacca di lana e una grande borsa', 'From behind in a garden, a wool jacket and a large bag') },
+    { type: 'pair', pics: [P('echoes/echoes-11', 'Un ragazzo ride stringendo una grande borsa di raso', 'A young man laughing, clutching a large satin bag'), P('echoes/echoes-12', 'Sguardo verso le chiome degli alberi', 'Looking up at the treetops')] },
+  ],
+};
+
 /* ───────────────────────── UNHOLY ───────────────────────── */
 
 const unholy: Project = {
   slug: 'unholy',
-  n: '02',
+  n: '03',
   title: 'Unholy',
   subtitle: l('La liturgia della carne', 'The liturgy of the flesh'),
   kind: l('Serie fotografica', 'Photographic series'),
@@ -254,7 +305,7 @@ const unholy: Project = {
 
 const vanessa: Project = {
   slug: 'vanessa',
-  n: '03',
+  n: '04',
   title: 'Vanessa',
   subtitle: l('Ritratto editoriale', 'Editorial portrait'),
   kind: l('Ritratto editoriale', 'Editorial portrait'),
@@ -294,7 +345,7 @@ const vanessa: Project = {
   ],
 };
 
-export const PROJECTS: Project[] = [corpi, unholy, vanessa];
+export const PROJECTS: Project[] = [corpi, echoes, unholy, vanessa];
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug)!;

@@ -14,7 +14,7 @@ npm run build    # sito finale in dist/
 
 ## Dove si modifica cosa
 
-- `src/data/projects.ts`: i progetti. Testi IT/EN, ordine delle foto, impaginazione (blocchi `full`, `pair`, `single`, `row`, `chapter`, `poem`...), credits.
+- `src/data/projects.ts`: i progetti. Testi IT/EN, ordine delle foto, impaginazione (blocchi `full`, `pair`, `single`, `row`, `chapter`, `poem`, `film`...), credits. I video stanno in `public/video/` (MP4 H.264 con `+faststart`, sotto i 50 MB).
 - `src/data/site.ts`: email, Instagram, scuola, testi dell'interfaccia.
 - `src/views/`: Home, pagina progetto, Chi sono.
 - `src/assets/`: foto. Per aggiungerne una basta metterla qui e citarla in `projects.ts` (es. `vanessa/vanessa-10`).

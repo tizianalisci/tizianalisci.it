@@ -11,14 +11,14 @@ const t = T[lang];
 const C = {
   it: {
     title: 'Tiziana Lisci | Creative Director & Producer a Roma',
-    description: 'Portfolio di Tiziana Lisci, creative director e producer nata in Sardegna e basata a Roma. Fotografia ed editoria: Corpi senza volto, Unholy, Vanessa.',
+    description: 'Portfolio di Tiziana Lisci, creative director e producer nata in Sardegna e basata a Roma. Fotografia, editoria e fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
     hero: [', creative director e producer.', 'Sarda, vive a Roma.'],
     about: 'Sin da piccola mi perdo a osservare le persone e a immaginare le loro storie. Dopo la danza ho scelto la comunicazione nella moda, all’Accademia Costume & Moda di Roma. Oggi seguo i progetti dall’idea al set, tra direzione creativa e produzione.',
     more: 'Leggi di più',
   },
   en: {
     title: 'Tiziana Lisci | Creative Director & Producer in Rome',
-    description: 'Portfolio of Tiziana Lisci, a creative director and producer born in Sardinia and based in Rome. Photography and publishing: Corpi senza volto, Unholy, Vanessa.',
+    description: 'Portfolio of Tiziana Lisci, a creative director and producer born in Sardinia and based in Rome. Photography, publishing and fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
     hero: [', creative director and producer.', 'From Sardinia, based in Rome.'],
     about: 'Ever since I was little I’ve got lost watching people and imagining their stories. After dance, I chose fashion communication at Accademia Costume & Moda in Rome. Today I follow projects from the idea to the set, across creative direction and production.',
     more: 'Read more',
@@ -44,7 +44,7 @@ const itemList = {
         <li>
           <a class="project" href={href(lang, `/work/${p.slug}/`)}>
             <div class="project-img">
-              <Img pic={p.card} lang={lang} sizes="(max-width: 760px) 100vw, 33vw" eager={i === 0} />
+              <Img pic={p.card} lang={lang} sizes="(max-width: 760px) 50vw, 25vw" eager={i === 0} />
             </div>
             <h2 class="project-title">{p.title}</h2>
             <p class="project-meta">{p.kind[lang]}{p.year ? `, ${p.year}` : ''}</p>
@@ -76,18 +76,20 @@ const itemList = {
   .hero-sub { font-size: var(--fs-lead); line-height: 1.2; letter-spacing: -0.01em; color: var(--fg-muted); margin: 0.9em 0 0; }
   .hero-title strong { font-weight: 700; }
 
-  .projects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .project { display: block; }
   .project-img { overflow: hidden; aspect-ratio: 3 / 4; background: #e4e1da; }
   .project-img :global(picture), .project-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .project-img :global(img) { transition: transform 1.2s var(--ease); }
-  .project-title { font-size: clamp(24px, 2.2vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin-top: 14px; }
+  .project-title { font-size: clamp(22px, 1.9vw, 32px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin-top: 14px; }
   .project-meta { color: var(--fg-muted); margin: 4px 0 0; font-size: 15px; }
   @media (hover: hover) {
     .project:hover .project-img :global(img) { transform: scale(1.03); }
   }
   @media (max-width: 760px) {
-    .projects { grid-template-columns: 1fr; row-gap: 40px; }
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+    .project-title { font-size: 20px; margin-top: 10px; }
+    .project-meta { font-size: 13px; }
   }
 
   .home-about { margin-top: clamp(96px, 12vw, 200px); }
