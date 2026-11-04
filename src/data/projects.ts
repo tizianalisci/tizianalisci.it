@@ -225,7 +225,7 @@ const echoes: Project = {
     { label: l('Modelli', 'Models'), value: 'Federico Videtta, Giordana De Carlo, Ambra Monticelli, Vittoria Volpes' },
     { label: l('Musiche', 'Music'), value: 'Nicolò Forti' },
     { label: l('Direttore della fotografia', 'Director of photography'), value: 'Federico Amicosante' },
-    { label: l('Styling e casting', 'Styling & casting'), value: 'Letizia Carbonara' },
+    { label: l('Styling e casting', 'Styling & casting'), value: 'Letizia Carbonaro' },
   ],
   blocks: [
     { type: 'film', src: 'video/echoes.mp4', duration: 'PT1M13S', poster: P('echoes/poster', 'Il titolo “echoes” sopra un abito di lana nera adagiato sul pavimento', 'The title “echoes” over a black wool dress lying on the floor') },
