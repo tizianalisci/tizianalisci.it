@@ -24,7 +24,7 @@ ${PROJECTS.map((p) => `- [${p.title}, ${p.subtitle.en}](${u(`/en/work/${p.slug}/
 ## Pages
 
 - [Home](${u('/')}): introduction and selected projects (Italian). English: ${u('/en/')}
-- [About](${u('/about/')}): biography, education, skills, values, vision and mission (Italian). English: ${u('/en/about/')}
+- [About](${u('/about/')}): biography, experience, education, skills and values (Italian). English: ${u('/en/about/')}
 
 ## Project details
 

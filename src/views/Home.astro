@@ -13,14 +13,16 @@ const C = {
     title: 'Tiziana Lisci | Creative Director & Producer a Roma',
     description: 'Portfolio di Tiziana Lisci, creative director e producer nata in Sardegna e basata a Roma. Fotografia, editoria e fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
     hero: [', creative director e producer.', 'Sarda, vive a Roma.'],
-    about: 'Sin da piccola mi perdo a osservare le persone e a immaginare le loro storie. Dopo la danza ho scelto la comunicazione nella moda, all’Accademia Costume & Moda di Roma. Oggi seguo i progetti dall’idea al set, tra direzione creativa e produzione.',
+    about: 'Sin da piccola mi perdo a osservare le persone e a immaginare le loro storie. Mi affascinano i dettagli, le connessioni inaspettate e tutto ciò che si nasconde dietro le apparenze. Forse è anche per questo che oggi mi piace lavorare con le idee, dare forma ai progetti e vedere dove possono portarmi.',
+    portraitAlt: 'Ritratto di Tiziana Lisci su fondo grigio, sguardo in camera',
     more: 'Leggi di più',
   },
   en: {
     title: 'Tiziana Lisci | Creative Director & Producer in Rome',
     description: 'Portfolio of Tiziana Lisci, a creative director and producer born in Sardinia and based in Rome. Photography, publishing and fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
     hero: [', creative director and producer.', 'From Sardinia, based in Rome.'],
-    about: 'Ever since I was little I’ve got lost watching people and imagining their stories. After dance, I chose fashion communication at Accademia Costume & Moda in Rome. Today I follow projects from the idea to the set, across creative direction and production.',
+    about: 'Ever since I was little I’ve got lost watching people and imagining their stories. I’m fascinated by details, by unexpected connections and by everything hidden behind appearances. Maybe that’s also why today I love working with ideas, giving shape to projects and seeing where they can take me.',
+    portraitAlt: 'Portrait of Tiziana Lisci against a grey background, looking into the camera',
     more: 'Read more',
   },
 }[lang];
@@ -59,7 +61,7 @@ const itemList = {
     <div class="home-about-grid">
       <p class="home-about-text">{C.about}</p>
       <figure class="home-about-img">
-        <Img pic={{ src: 'about/tiziana-01', alt: { it: 'Ritratto in bianco e nero di Tiziana Lisci', en: 'Black and white portrait of Tiziana Lisci' } }} lang={lang} sizes="(max-width: 760px) 50vw, 20vw" />
+        <Img pic={{ src: 'about/tiziana-ritratto', alt: { it: C.portraitAlt, en: C.portraitAlt } }} lang={lang} sizes="(max-width: 760px) 50vw, 20vw" />
       </figure>
     </div>
     <a class="link-arrow" href={href(lang, '/about/')}>{C.more} <span aria-hidden="true">→</span></a>

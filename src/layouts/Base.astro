@@ -29,7 +29,7 @@ const enUrl = abs(localePath('en', path));
 const canonical = lang === 'it' ? itUrl : enUrl;
 const og = await getImage({ src: img(ogImage), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
 const ogUrl = abs(og.src);
-const portrait = await getImage({ src: img('about/tiziana-01'), width: 800, format: 'jpg' });
+const portrait = await getImage({ src: img('about/tiziana-ritratto'), width: 800, format: 'jpg' });
 
 const person = {
   '@type': 'Person',
