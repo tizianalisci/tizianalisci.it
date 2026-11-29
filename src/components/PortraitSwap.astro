@@ -1,5 +1,6 @@
 ---
-// Two portraits with the same framing: `pic` is shown, `alt` fades in on hover (mouse) or on tap (touch).
+// Two portraits with the same framing: `pic` is shown, `alt` fades in on hover (mouse).
+// Without `href`, a tap swaps them on touch screens; with `href`, the portrait is a link.
 import Img from './Img.astro';
 import type { Pic } from '../data/projects';
 import type { Lang } from '../data/site';
@@ -10,21 +11,24 @@ interface Props {
   lang: Lang;
   sizes: string;
   eager?: boolean;
+  href?: string;
+  label?: string;
   class?: string;
 }
 
-const { pic, alt, lang, sizes, eager = false, class: className } = Astro.props;
+const { pic, alt, lang, sizes, eager = false, href, label, class: className } = Astro.props;
+const Tag = href ? 'a' : 'figure';
 ---
 
-<figure class:list={['swap', className]} data-swap>
+<Tag class:list={['swap', className]} href={href} aria-label={label} data-swap={href ? undefined : ''}>
   <Img pic={pic} lang={lang} sizes={sizes} eager={eager} />
   <span class="swap-alt" aria-hidden="true">
     <Img pic={{ ...alt, alt: { it: '', en: '' } }} lang={lang} sizes={sizes} />
   </span>
-</figure>
+</Tag>
 
 <style>
-  .swap { position: relative; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .swap { display: block; position: relative; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .swap-alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--ease); pointer-events: none; }
   .swap-alt :global(picture), .swap-alt :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (hover: hover) { .swap:hover .swap-alt { opacity: 1; } }
