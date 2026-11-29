@@ -13,7 +13,7 @@ const C = {
   it: {
     title: 'Tiziana Lisci | Creative Director & Producer a Roma',
     description: 'Portfolio di Tiziana Lisci, creative director e producer nata in Sardegna e basata a Roma. Fotografia, editoria e fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
-    hero: [', creative director e producer.', 'Sarda, vive a Roma.'],
+    hero: ', creative director e producer.',
     about: 'Sin da piccola mi perdo a osservare le persone e a immaginare le loro storie. Mi affascinano i dettagli, le connessioni inaspettate e tutto ciò che si nasconde dietro le apparenze. Forse è anche per questo che oggi mi piace lavorare con le idee, dare forma ai progetti e vedere dove possono portarmi.',
     portraitAlt: 'Ritratto di Tiziana Lisci in luce rossa, sguardo in camera',
     more: 'Leggi di più',
@@ -21,7 +21,7 @@ const C = {
   en: {
     title: 'Tiziana Lisci | Creative Director & Producer in Rome',
     description: 'Portfolio of Tiziana Lisci, a creative director and producer born in Sardinia and based in Rome. Photography, publishing and fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
-    hero: [', creative director and producer.', 'From Sardinia, based in Rome.'],
+    hero: ', creative director and producer.',
     about: 'Ever since I was little I’ve got lost watching people and imagining their stories. I’m fascinated by details, by unexpected connections and by everything hidden behind appearances. Maybe that’s also why today I love working with ideas, giving shape to projects and seeing where they can take me.',
     portraitAlt: 'Portrait of Tiziana Lisci in red light, looking into the camera',
     more: 'Read more',
@@ -37,8 +37,7 @@ const itemList = {
 
 <Base lang={lang} path="/" title={C.title} description={C.description} ogImage="corpi/cover" jsonld={[itemList]}>
   <section class="hero wrap">
-    <h1 class="hero-title"><strong>Tiziana Lisci</strong>{C.hero[0]}</h1>
-    <p class="hero-sub">{C.hero[1]}</p>
+    <h1 class="hero-title"><strong>Tiziana Lisci</strong>{C.hero}</h1>
   </section>
 
   <section id="lavori" class="work wrap" aria-label={t.work}>
@@ -81,7 +80,6 @@ const itemList = {
 <style>
   .hero { padding-top: clamp(56px, 9vw, 150px); padding-bottom: clamp(48px, 7vw, 110px); }
   .hero-title { font-size: clamp(34px, 4.2vw + 4px, 84px); font-weight: 400; line-height: 1.04; letter-spacing: -0.03em; max-width: 17ch; text-wrap: balance; }
-  .hero-sub { font-size: var(--fs-lead); line-height: 1.2; letter-spacing: -0.01em; color: var(--fg-muted); margin: 0.9em 0 0; }
   .hero-title strong { font-weight: 700; }
 
   .projects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
