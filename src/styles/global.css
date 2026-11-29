@@ -17,7 +17,7 @@
 
   --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  --pad: clamp(16px, 2.6vw, 36px);
+  --pad: clamp(20px, 5vw, 96px);
   --gap: clamp(12px, 1.6vw, 24px);
   --header-h: 84px;
 
