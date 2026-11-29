@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
+import PortraitSwap from '../components/PortraitSwap.astro';
 import { PROJECTS } from '../data/projects';
 import { SITE, ROLE, T, href, type Lang } from '../data/site';
 
@@ -38,7 +39,7 @@ const C = {
       ['Autenticità', 'Non cerco un percorso già scritto. Voglio trovare la mia strada attraverso esperienze reali.'],
       ['Radici', 'La mia terra e ciò che mi ha formata restano parte di chi sono.'],
     ],
-    portraitAlt: 'Ritratto di Tiziana Lisci in luce rossa, sguardo in camera',
+    portraitAlt: 'Ritratto di Tiziana Lisci su fondo grigio, sguardo in camera',
     seaAlt: 'Il mare della Sardegna, azzurro e calmo, fino all’orizzonte',
   },
   en: {
@@ -70,7 +71,7 @@ const C = {
       ['Authenticity', 'I’m not looking for a ready-made path. I want to find my own through real experiences.'],
       ['Roots', 'My land and what shaped me remain part of who I am.'],
     ],
-    portraitAlt: 'Portrait of Tiziana Lisci in red light, looking into the camera',
+    portraitAlt: 'Portrait of Tiziana Lisci against a grey background, looking into the camera',
     seaAlt: 'The Sardinian sea, calm and blue, out to the horizon',
   },
 }[lang];
@@ -88,17 +89,23 @@ const gallery = [
       <h1 class="a-name">Tiziana<br />Lisci</h1>
       <p class="a-line">{C.line}</p>
     </div>
-    <figure class="a-portrait">
-      <Img pic={{ src: 'about/tiziana-rossa', alt: { it: C.portraitAlt, en: C.portraitAlt } }} lang={lang} sizes="(max-width: 760px) 80vw, 34vw" eager />
-    </figure>
+    <div class="a-portrait">
+      <PortraitSwap
+        pic={{ src: 'about/tiziana-ritratto', alt: { it: C.portraitAlt, en: C.portraitAlt } }}
+        alt={{ src: 'about/tiziana-rossa', alt: { it: '', en: '' } }}
+        lang={lang}
+        sizes="(max-width: 760px) 80vw, 34vw"
+        eager
+      />
+    </div>
   </section>
 
   <section class="a-story wrap">
     <p class="a-lead" data-reveal>{C.lead}</p>
     <div class="a-cols">
-      <div data-reveal>{C.left.map((p) => <p>{p}</p>)}</div>
-      <div data-reveal>
-        <h2 class="label kicker a-cols-h">{C.rightH}</h2>
+      <div class="a-cols-left" data-reveal>{C.left.map((p) => <p>{p}</p>)}</div>
+      <div class="a-cols-right" data-reveal>
+        <h2 class="a-cols-h">{C.rightH}</h2>
         {C.right.map((p) => <p>{p}</p>)}
       </div>
     </div>
@@ -145,14 +152,22 @@ const gallery = [
   .a-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: calc(var(--gap) * 2); align-items: end; padding-top: clamp(40px, 7vw, 120px); }
   .a-name { font-size: clamp(64px, 10vw, 200px); font-weight: 700; line-height: 0.86; letter-spacing: -0.055em; text-transform: uppercase; }
   .a-line { font-size: var(--fs-lead); margin-top: 0.8em; max-width: 24ch; line-height: 1.2; }
-  .a-portrait { margin: 0; }
+  /* The portrait is 2:3: never taller than the screen, so the name stays beside it */
+  .a-portrait { margin: 0; justify-self: end; width: min(100%, calc((100svh - var(--header-h) - clamp(40px, 7vw, 120px) - 32px) * 2 / 3)); }
   @media (max-width: 760px) { .a-hero { grid-template-columns: 1fr; } .a-portrait { width: 80%; margin-left: auto; } }
 
-  .a-story { max-width: 1180px; padding-top: clamp(72px, 10vw, 160px); }
-  .a-lead { font-size: var(--fs-lead); line-height: 1.25; max-width: 36ch; margin-bottom: 1.6em; }
-  .a-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--gap) * 3); align-items: start; }
-  .a-cols-h { margin-top: 0; }
-  @media (max-width: 760px) { .a-cols { grid-template-columns: 1fr; gap: 1em; } }
+  .a-story { padding-top: clamp(72px, 10vw, 160px); }
+  .a-lead { font-size: var(--fs-lead); line-height: 1.25; letter-spacing: -0.01em; max-width: 36ch; margin: 0 0 clamp(56px, 7vw, 120px); }
+  /* Left: her story, larger and held in place while the longer Experience column scrolls past */
+  .a-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--gap) * 4); align-items: start; border-top: 1px solid var(--rule); padding-top: 24px; }
+  .a-cols-left { position: sticky; top: calc(var(--header-h) + 24px); }
+  .a-cols-left p { font-size: clamp(19px, 0.9vw + 11px, 26px); line-height: 1.35; letter-spacing: -0.008em; max-width: 34ch; }
+  .a-cols-right p { max-width: 58ch; }
+  .a-cols-h { font-size: clamp(32px, 3.6vw, 68px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.9; margin: 0 0 0.6em; }
+  @media (max-width: 760px) {
+    .a-cols { grid-template-columns: 1fr; gap: 48px; }
+    .a-cols-left { position: static; }
+  }
 
   .a-gallery { display: grid; grid-template-columns: 1.1fr 0.8fr 1fr; gap: var(--gap); align-items: end; margin-top: clamp(64px, 9vw, 140px); }
   .a-gallery figure { margin: 0; }

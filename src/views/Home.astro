@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
+import PortraitSwap from '../components/PortraitSwap.astro';
 import { PROJECTS } from '../data/projects';
 import { SITE, T, localePath, href, type Lang } from '../data/site';
 
@@ -14,7 +15,7 @@ const C = {
     description: 'Portfolio di Tiziana Lisci, creative director e producer nata in Sardegna e basata a Roma. Fotografia, editoria e fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
     hero: [', creative director e producer.', 'Sarda, vive a Roma.'],
     about: 'Sin da piccola mi perdo a osservare le persone e a immaginare le loro storie. Mi affascinano i dettagli, le connessioni inaspettate e tutto ciò che si nasconde dietro le apparenze. Forse è anche per questo che oggi mi piace lavorare con le idee, dare forma ai progetti e vedere dove possono portarmi.',
-    portraitAlt: 'Ritratto di Tiziana Lisci su fondo grigio, sguardo in camera',
+    portraitAlt: 'Ritratto di Tiziana Lisci in luce rossa, sguardo in camera',
     more: 'Leggi di più',
   },
   en: {
@@ -22,7 +23,7 @@ const C = {
     description: 'Portfolio of Tiziana Lisci, a creative director and producer born in Sardinia and based in Rome. Photography, publishing and fashion film: Corpi senza volto, Echoes, Unholy, Vanessa.',
     hero: [', creative director and producer.', 'From Sardinia, based in Rome.'],
     about: 'Ever since I was little I’ve got lost watching people and imagining their stories. I’m fascinated by details, by unexpected connections and by everything hidden behind appearances. Maybe that’s also why today I love working with ideas, giving shape to projects and seeing where they can take me.',
-    portraitAlt: 'Portrait of Tiziana Lisci against a grey background, looking into the camera',
+    portraitAlt: 'Portrait of Tiziana Lisci in red light, looking into the camera',
     more: 'Read more',
   },
 }[lang];
@@ -60,9 +61,14 @@ const itemList = {
     <h2 id="home-about-title" class="label kicker">{t.about}</h2>
     <div class="home-about-grid">
       <p class="home-about-text">{C.about}</p>
-      <figure class="home-about-img">
-        <Img pic={{ src: 'about/tiziana-ritratto', alt: { it: C.portraitAlt, en: C.portraitAlt } }} lang={lang} sizes="(max-width: 760px) 50vw, 20vw" />
-      </figure>
+      <div class="home-about-img">
+        <PortraitSwap
+          pic={{ src: 'about/tiziana-rossa', alt: { it: C.portraitAlt, en: C.portraitAlt } }}
+          alt={{ src: 'about/tiziana-ritratto', alt: { it: '', en: '' } }}
+          lang={lang}
+          sizes="(max-width: 760px) 55vw, 20vw"
+        />
+      </div>
     </div>
     <a class="link-arrow" href={href(lang, '/about/')}>{C.more} <span aria-hidden="true">→</span></a>
   </section>
